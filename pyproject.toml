@@ -1,0 +1,68 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cyanplot"
+version = "0.1.0"
+description = "Cyanplot: Cross-platform (Windows/macOS/Linux) Agent-native scientific plotting studio for Matplotlib with draw.io-style direct manipulation, live Before/After diff comparison, SHA-256 data integrity auditing, bilingual EN/ZH rendering, and orthogonal style sync."
+readme = "README.md"
+license = {file = "LICENSE"}
+authors = [{name = "Yuer-1218"}]
+requires-python = ">=3.9"
+keywords = [
+    "matplotlib",
+    "scientific-plotting",
+    "publication-figures",
+    "ai-agent",
+    "mcp",
+    "claude-code",
+    "codex",
+    "ieee",
+    "nature",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: Other/Proprietary License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Visualization",
+]
+dependencies = [
+    "matplotlib>=3.7",
+    "numpy>=1.23",
+    "pandas>=2.0",
+    "scipy>=1.10",
+    "pydantic>=2.0",
+]
+
+[project.optional-dependencies]
+gui = ["PySide6>=6.5"]
+gui-pyqt5 = ["PyQt5>=5.15"]
+mcp = ["mcp>=1.0"]
+watch = ["watchdog>=3.0"]
+all = ["PySide6>=6.5", "mcp>=1.0", "watchdog>=3.0"]
+
+[project.urls]
+Homepage = "https://github.com/Yuer-1218/Cyanplot"
+Repository = "https://github.com/Yuer-1218/Cyanplot"
+Issues = "https://github.com/Yuer-1218/Cyanplot/issues"
+
+[project.scripts]
+cyanplot = "pubfig.cli:main"
+cyanplot-mcp = "pubfig.mcp_server:run_stdio"
+pubfig = "pubfig.cli:main"
+pubfig-mcp = "pubfig.mcp_server:run_stdio"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"
