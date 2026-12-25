@@ -179,6 +179,8 @@ def test_data_drift_warning_persists_across_mcp_and_cli_theme_patch(tmp_path: Pa
         [sys.executable, "-m", "pubfig.cli", "patch", str(spec_path), "--theme", "science_tol", "--audit"],
         capture_output=True,
         text=True,
+        encoding="utf-8",
+        errors="replace",
         timeout=30,
     )
     assert r_cli.returncode == 0
@@ -252,5 +254,5 @@ def test_custom_script_host_and_cli_commands(tmp_path: Path) -> None:
         [sys.executable, "-m", "pubfig.cli", "gallery", "list", "--json"],
         [sys.executable, "-m", "pubfig.cli", "setup-agent"],
     ]:
-        r = subprocess.run(cmd, capture_output=True, text=True, timeout=30)
+        r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=30)
         assert r.returncode == 0, f"CLI failed ({cmd}): {r.stderr}"
