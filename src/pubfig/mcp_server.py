@@ -35,9 +35,14 @@ def _resolve_spec_path(spec_path: Optional[str]) -> Path:
 
 
 def create_mcp_server():
-    from mcp.server.fastmcp import FastMCP
+    try:
+        from mcp.server.fastmcp import FastMCP
 
-    mcp = FastMCP("pubfig")
+        mcp = FastMCP("cyanplot")
+    except ImportError:
+        from mcp.server.mcpserver import MCPServer
+
+        mcp = MCPServer("cyanplot")
 
     @mcp.tool()
     def pubfig_status() -> str:

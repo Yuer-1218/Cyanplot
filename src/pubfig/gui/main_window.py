@@ -35,6 +35,7 @@ from .qt_compat import (
     Signal,
     exec_app,
     exec_dialog,
+    make_shortcut,
     qt_horiz,
     qt_user_role,
 )
@@ -957,10 +958,8 @@ class PubFigMainWindow(QtWidgets.QMainWindow):
             if hasattr(QtCore.Qt, "ShortcutContext")
             else QtCore.Qt.WidgetShortcut
         )
-        sc_del = QtWidgets.QShortcut(QtGui.QKeySequence("Delete"), self.layer_tree, self.delete_selected_layer_item)
-        sc_del.setContext(w_ctx)
-        sc_bs = QtWidgets.QShortcut(QtGui.QKeySequence("Backspace"), self.layer_tree, self.delete_selected_layer_item)
-        sc_bs.setContext(w_ctx)
+        make_shortcut("Delete", self.layer_tree, self.delete_selected_layer_item, context=w_ctx)
+        make_shortcut("Backspace", self.layer_tree, self.delete_selected_layer_item, context=w_ctx)
         lv.addWidget(self.layer_tree, 1)
         splitter.addWidget(left_box)
 
@@ -1111,13 +1110,13 @@ class PubFigMainWindow(QtWidgets.QMainWindow):
             self.statusBar().showMessage(f"已与唤起宿主建立深度联动：{self.host.label} ({self.host.cwd})")
 
     def _build_shortcuts(self) -> None:
-        QtWidgets.QShortcut(QtGui.QKeySequence("Ctrl+Z"), self, self.do_undo)
-        QtWidgets.QShortcut(QtGui.QKeySequence("Ctrl+Y"), self, self.do_redo)
-        QtWidgets.QShortcut(QtGui.QKeySequence("Ctrl+S"), self, self.save_current_tab)
-        QtWidgets.QShortcut(QtGui.QKeySequence("Ctrl+="), self, lambda: self._shortcut_zoom(1))
-        QtWidgets.QShortcut(QtGui.QKeySequence("Ctrl++"), self, lambda: self._shortcut_zoom(1))
-        QtWidgets.QShortcut(QtGui.QKeySequence("Ctrl+-"), self, lambda: self._shortcut_zoom(-1))
-        QtWidgets.QShortcut(QtGui.QKeySequence("Ctrl+0"), self, lambda: self._shortcut_zoom(0))
+        make_shortcut("Ctrl+Z", self, self.do_undo)
+        make_shortcut("Ctrl+Y", self, self.do_redo)
+        make_shortcut("Ctrl+S", self, self.save_current_tab)
+        make_shortcut("Ctrl+=", self, lambda: self._shortcut_zoom(1))
+        make_shortcut("Ctrl++", self, lambda: self._shortcut_zoom(1))
+        make_shortcut("Ctrl+-", self, lambda: self._shortcut_zoom(-1))
+        make_shortcut("Ctrl+0", self, lambda: self._shortcut_zoom(0))
 
     def _shortcut_zoom(self, direction: int) -> None:
         tab = self.current_plot_tab()

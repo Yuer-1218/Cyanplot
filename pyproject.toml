@@ -44,9 +44,9 @@ dependencies = [
 [project.optional-dependencies]
 gui = ["PySide6>=6.5"]
 gui-pyqt5 = ["PyQt5>=5.15"]
-mcp = ["mcp>=1.0"]
+mcp = ["mcp>=1.0,<2"]
 watch = ["watchdog>=3.0"]
-all = ["PySide6>=6.5", "mcp>=1.0", "watchdog>=3.0"]
+all = ["PySide6>=6.5", "mcp>=1.0,<2", "watchdog>=3.0"]
 
 [project.urls]
 Homepage = "https://github.com/Yuer-1218/Cyanplot"

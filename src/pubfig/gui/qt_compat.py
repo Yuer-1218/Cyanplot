@@ -7,6 +7,7 @@ QT_API = ""
 try:
     from PySide6 import QtCore, QtGui, QtWidgets
     from PySide6.QtCore import Signal
+    from PySide6.QtGui import QShortcut
     from matplotlib.backends.backend_qtagg import FigureCanvasQTAgg, NavigationToolbar2QT
 
     QT_API = "PySide6"
@@ -14,15 +15,34 @@ except ImportError:
     try:
         from PyQt6 import QtCore, QtGui, QtWidgets
         from PyQt6.QtCore import pyqtSignal as Signal
+        from PyQt6.QtGui import QShortcut
         from matplotlib.backends.backend_qtagg import FigureCanvasQTAgg, NavigationToolbar2QT
 
         QT_API = "PyQt6"
     except ImportError:
         from PyQt5 import QtCore, QtGui, QtWidgets
         from PyQt5.QtCore import pyqtSignal as Signal
+        from PyQt5.QtWidgets import QShortcut
         from matplotlib.backends.backend_qt5agg import FigureCanvasQTAgg, NavigationToolbar2QT
 
         QT_API = "PyQt5"
+
+
+def make_shortcut(key_str: str, parent: QtWidgets.QWidget, slot, context=None) -> QShortcut:
+    """Create a keyboard shortcut cleanly across PySide6, PyQt6, and PyQt5."""
+    sc = QShortcut(QtGui.QKeySequence(key_str), parent)
+    if context is not None:
+        sc.setContext(context)
+    sc.activated.connect(slot)
+    return sc
+
+
+def qt_no_frame():
+    return QtWidgets.QFrame.Shape.NoFrame if hasattr(QtWidgets.QFrame, "Shape") else QtWidgets.QFrame.NoFrame
+
+
+def qt_vline():
+    return QtWidgets.QFrame.Shape.VLine if hasattr(QtWidgets.QFrame, "Shape") else QtWidgets.QFrame.VLine
 
 
 def exec_dialog(dlg: QtWidgets.QDialog) -> int:

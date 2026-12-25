@@ -25,7 +25,9 @@ from .qt_compat import (
     qt_align_center,
     qt_horiz,
     qt_keep_aspect,
+    qt_no_frame,
     qt_smooth_transform,
+    qt_vline,
 )
 
 
@@ -92,7 +94,7 @@ class BeforeSnapshotView(QtWidgets.QWidget):
 
         self.scroll = QtWidgets.QScrollArea()
         self.scroll.setWidgetResizable(True)
-        self.scroll.setFrameShape(QtWidgets.QFrame.NoFrame)
+        self.scroll.setFrameShape(qt_no_frame())
         self.scroll.setStyleSheet("background-color: #ECEFF4;")
         self.scroll.viewport().installEventFilter(self)
 
@@ -366,7 +368,7 @@ class InteractivePlotCanvas(QtWidgets.QWidget):
 
         self.scroll = QtWidgets.QScrollArea()
         self.scroll.setWidgetResizable(True)
-        self.scroll.setFrameShape(QtWidgets.QFrame.NoFrame)
+        self.scroll.setFrameShape(qt_no_frame())
         self.scroll.setStyleSheet("background-color: #ECEFF4;")
 
         desk = QtWidgets.QWidget()
@@ -1981,7 +1983,7 @@ class BeforeAfterCompareWidget(QtWidgets.QWidget):
         bar_lay.addWidget(self.btn_zoom_in)
 
         sep = QtWidgets.QFrame()
-        sep.setFrameShape(QtWidgets.QFrame.VLine)
+        sep.setFrameShape(qt_vline())
         sep.setStyleSheet("color: #E2E8F0;")
         bar_lay.addWidget(sep)
 

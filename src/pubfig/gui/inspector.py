@@ -15,7 +15,7 @@ from ..themes import (
     THEME_DESCRIPTIONS,
     get_theme_profile,
 )
-from .qt_compat import QtCore, QtGui, QtWidgets, Signal
+from .qt_compat import QtCore, QtGui, QtWidgets, Signal, qt_no_frame
 
 
 def _parse_pair(a: str, b: str) -> Optional[Tuple[float, float]]:
@@ -96,7 +96,7 @@ class PropertyInspector(QtWidgets.QTabWidget):
         scroll = QtWidgets.QScrollArea()
         scroll.setWidgetResizable(True)
         scroll.setHorizontalScrollBarPolicy(_hbar_off())
-        scroll.setFrameShape(QtWidgets.QFrame.NoFrame)
+        scroll.setFrameShape(qt_no_frame())
         w = QtWidgets.QWidget()
         lay = QtWidgets.QVBoxLayout(w)
         lay.setContentsMargins(8, 8, 8, 8)
