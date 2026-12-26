@@ -4,9 +4,31 @@
 
 <p><strong>English</strong> &nbsp;|&nbsp; <a href="README.zh-CN.md">简体中文</a></p>
 
-**Cross-platform, Agent-native scientific plotting studio for Matplotlib**<br/>
-Pair **Claude Code**, **Codex CLI**, **Antigravity**, **Cursor**, or **DSH** with a high-FPS desktop studio featuring **draw.io-style direct manipulation**, **live Before/After comparison**, **SHA-256 data integrity locks**, **lossless EN ⇄ ZH bilingual figures**, and **clean standalone `.py` code export**.<br/>
-<sub><em>Works on Windows, macOS (Intel &amp; Apple Silicon), and Linux · Times New Roman + STIX fast rendering by default · MIT License (excl. Anthropic)</em></sub>
+**Let AI write the code. You shape the figure.**<br/>
+Open a Matplotlib figure from Codex or Claude Code. Drag the legend, change a color, or ask Cyanplot’s built-in AI to resize the text.
+
+<p>
+  <a href="#installation-windows--macos--linux"><strong>Install</strong></a>
+  &nbsp;·&nbsp;
+  <a href="#quick-start">Quick Start</a>
+  &nbsp;·&nbsp;
+  <a href="#ai-agent-integration-claude-code--codex--antigravity">AI Agents &amp; MCP</a>
+  &nbsp;·&nbsp;
+  <a href="#drawio-style-direct-manipulation">Canvas Controls</a>
+  &nbsp;·&nbsp;
+  <a href="#cli-reference">CLI Reference</a>
+</p>
+
+<p>
+  <a href="https://github.com/Yuer-1218/Cyanplot/releases/download/v0.1.0/cyanplot-demo-1080p.mp4">
+    <img src="docs/cyanplot-demo.webp" width="864" alt="Cyanplot demo showing a figure opened from Codex, a legend dragged into place, and a font size changed on the canvas"/>
+  </a>
+</p>
+
+<p>
+  <a href="https://github.com/Yuer-1218/Cyanplot/releases/download/v0.1.0/cyanplot-demo-1080p.mp4"><strong>Download the 25-second demo</strong></a>
+  &nbsp;·&nbsp; 1080p MP4 &nbsp;·&nbsp; 6.6 MB
+</p>
 
 <p>
   <a href="https://github.com/Yuer-1218/Cyanplot/actions/workflows/ci.yml">
@@ -17,18 +39,6 @@ Pair **Claude Code**, **Codex CLI**, **Antigravity**, **Cursor**, or **DSH** wit
   <img src="https://img.shields.io/badge/Version-v0.1.0-4DC9DE?style=flat-square&labelColor=161E26" alt="v0.1.0"/>
   <img src="https://img.shields.io/badge/UI%20%26%20Figures-English%20%2F%20%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-4DC9DE?style=flat-square&labelColor=161E26" alt="English / 简体中文"/>
   <img src="https://img.shields.io/badge/License-MIT%20(excl.%20Anthropic)-75B9FE?style=flat-square&labelColor=161E26" alt="MIT License (excluding Anthropic)"/>
-</p>
-
-<p>
-  <a href="#installation-windows--macos--linux"><strong>Install (Win / macOS / Linux)</strong></a>
-  &nbsp;·&nbsp;
-  <a href="#quick-start">Quick Start</a>
-  &nbsp;·&nbsp;
-  <a href="#ai-agent-integration-claude-code--codex--antigravity">AI Agent &amp; MCP</a>
-  &nbsp;·&nbsp;
-  <a href="#drawio-style-direct-manipulation">Canvas Controls</a>
-  &nbsp;·&nbsp;
-  <a href="#cli-reference">CLI Reference</a>
 </p>
 
 </div>

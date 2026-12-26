@@ -4,9 +4,31 @@
 
 <p><a href="README.md">English</a> &nbsp;|&nbsp; <strong>简体中文</strong></p>
 
-**跨平台、面向 AI Agent 协作时代的 Matplotlib 科研绘图工作室**<br/>
-无缝联动 **Claude Code**、**Codex CLI**、**Antigravity**、**Cursor** 与 **DSH**，内置 **类 draw.io 自由直拖 / 方向键微调 / 动态磁吸参考线**、**原地修改 + 实时左右对比**、**SHA-256 数据防篡改指纹锁**、**中英双文图一键无损切换** 与 **纯净独立 `.py` 脚本导出**。<br/>
-<sub><em>全面支持 Windows、macOS（Apple Silicon &amp; Intel）与 Linux · 默认 Times New Roman + STIX 极速数学渲染 · MIT 协议（不含 Anthropic）</em></sub>
+**AI 写代码，你来给图定稿。**<br/>
+从 Codex 或 Claude Code 打开 Matplotlib 图表，拖动图例、点选换色，或直接在画布下方让内嵌 AI 调整字号。
+
+<p>
+  <a href="#全平台安装指南windows--macos--linux"><strong>安装</strong></a>
+  &nbsp;·&nbsp;
+  <a href="#快速上手">快速上手</a>
+  &nbsp;·&nbsp;
+  <a href="#ai-agent-与-mcp-深度联动">AI Agent 联动</a>
+  &nbsp;·&nbsp;
+  <a href="#类-drawio-画布交互与快捷键">画布操作指南</a>
+  &nbsp;·&nbsp;
+  <a href="#cli-命令速查">CLI 速查</a>
+</p>
+
+<p>
+  <a href="https://github.com/Yuer-1218/Cyanplot/releases/download/v0.1.0/cyanplot-demo-1080p.mp4">
+    <img src="docs/cyanplot-demo.webp" width="864" alt="Cyanplot 演示，从 Codex 打开图表，手动拖动图例，用内嵌 AI 修改字号"/>
+  </a>
+</p>
+
+<p>
+  <a href="https://github.com/Yuer-1218/Cyanplot/releases/download/v0.1.0/cyanplot-demo-1080p.mp4"><strong>下载 25 秒演示视频</strong></a>
+  &nbsp;·&nbsp; 1080p MP4 &nbsp;·&nbsp; 6.6 MB
+</p>
 
 <p>
   <a href="https://github.com/Yuer-1218/Cyanplot/actions/workflows/ci.yml">
@@ -17,18 +39,6 @@
   <img src="https://img.shields.io/badge/Version-v0.1.0-4DC9DE?style=flat-square&labelColor=161E26" alt="v0.1.0"/>
   <img src="https://img.shields.io/badge/UI%20%26%20Figures-English%20%2F%20%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-4DC9DE?style=flat-square&labelColor=161E26" alt="English / 简体中文"/>
   <img src="https://img.shields.io/badge/License-MIT%20(excl.%20Anthropic)-75B9FE?style=flat-square&labelColor=161E26" alt="MIT License (excluding Anthropic)"/>
-</p>
-
-<p>
-  <a href="#全平台安装指南windows--macos--linux"><strong>三平台安装 (Win / macOS / Linux)</strong></a>
-  &nbsp;·&nbsp;
-  <a href="#快速上手">快速上手</a>
-  &nbsp;·&nbsp;
-  <a href="#ai-agent-与-mcp-深度联动">AI Agent 联动</a>
-  &nbsp;·&nbsp;
-  <a href="#类-drawio-画布交互与快捷键">画布操作指南</a>
-  &nbsp;·&nbsp;
-  <a href="#cli-命令速查">CLI 速查</a>
 </p>
 
 </div>
